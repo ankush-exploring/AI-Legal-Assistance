@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Legal RAG Assistant — Powered by Groq Cloud & FAISS</title>
+  <meta name="description" content="Ultra-fast Legal RAG Assistant powered by Groq API for analyzing PDFs with instant source clause citations.">
+  <link rel="stylesheet" href="/style.css">
+  <script>
+    // Immediate Theme Initialization to avoid flash
+    (function() {
+      var saved = localStorage.getItem("legal_rag_theme");
+      var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <span class="brand-title">LEGAL RAG</span>
+          <span class="brand-sub">ASSISTANT</span>
+        </div>
+        <button id="close-sidebar-btn" type="button" class="icon-btn mobile-only" aria-label="Close sidebar">✕</button>
+      </div>
+
+      <!-- Upload Zone -->
+      <div class="upload-section">
+        <div class="dropzone" id="dropzone">
+          <input type="file" id="file-input" accept=".pdf" multiple hidden>
+          <div class="dropzone-content">
+            <svg class="upload-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 16V8M12 8L9 11M12 8L15 11M20 16.74C21.2 15.86 22 14.53 22 13C22 10.45 20.08 8.35 17.6 8.07C17.07 4.64 14.07 2 10.5 2C6.93 2 3.93 4.64 3.4 8.07C0.92 8.35 -1 10.45 -1 13" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <p class="dropzone-text"><strong>Drag & drop PDFs</strong> or <span class="browse-link">browse</span></p>
+            <span class="dropzone-hint">Local & FAISS indexing</span>
+          </div>
+        </div>
+        <!-- Upload Progress Indicator -->
+        <div id="upload-status" class="upload-status hidden"></div>
+      </div>
+
+      <!-- Document List Section -->
+      <div class="documents-section">
+        <div class="section-title-bar">
+          <span class="section-title">INDEXED DOCUMENTS</span>
+          <span id="doc-count-badge" class="count-badge">0</span>
+        </div>
+        <div id="document-list" class="document-list">
+          <div class="empty-doc-msg">No PDF documents indexed yet.</div>
+        </div>
+      </div>
+
+      <!-- Footer Info -->
+      <div class="sidebar-footer">
+        <div class="model-info">
+          <span>LLM: Groq Llama-3.3</span>
+          <span>EMBED: MiniLM-L6</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-panel">
+      <!-- Top Navigation / Header -->
+      <header class="top-bar">
+        <div class="header-left">
+          <button id="toggle-sidebar-btn" type="button" class="icon-btn" aria-label="Toggle sidebar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M3 12H21M3 6H21M3 18H21" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <span class="header-title">Document Intelligence Canvas</span>
+        </div>
+
+        <!-- Theme Toggle Pill Button -->
+        <div class="header-right">
+          <button id="theme-toggle" type="button" class="theme-pill" aria-label="Toggle theme">
+            <span class="theme-option light-label">LIGHT</span>
+            <span class="theme-option dark-label">DARK</span>
+            <span class="theme-slider"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Inline Error Banner -->
+      <div id="error-banner" class="error-banner hidden">
+        <span id="error-text" class="error-text"></span>
+        <button id="close-error-btn" type="button" class="close-error-btn">✕</button>
+      </div>
+
+      <!-- Scrollable Message List -->
+      <section id="chat-stream" class="chat-stream">
+        <!-- Empty State Placeholder -->
+        <div id="empty-state" class="empty-state">
+          <div class="empty-card">
+            <h2>Legal Document Assistant</h2>
+            <p>Upload a contract, agreement, or legal PDF in the left sidebar to start analyzing, searching clauses, and asking natural-language questions with page citations.</p>
+            <div class="sample-queries">
+              <div class="sample-title">EXAMPLE QUERIES</div>
+              <button type="button" class="sample-chip">"What are the termination conditions in this agreement?"</button>
+              <button type="button" class="sample-chip">"Summarize the liability limitations and indemnification clause."</button>
+              <button type="button" class="sample-chip">"What is the governing law and jurisdiction?"</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Floating Input Container -->
+      <div class="input-container">
+        <form id="chat-form" class="chat-form" onsubmit="return false;">
+          <textarea 
+            id="user-input" 
+            class="chat-textarea" 
+            placeholder="Ask a question about your indexed legal documents..." 
+            rows="1"
+            required
+          ></textarea>
+          <button type="button" id="send-btn" class="send-btn" aria-label="Send query">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </form>
+        <footer class="legal-disclaimer">
+          Disclaimer: This assistant explains document content and is not a substitute for professional legal advice.
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

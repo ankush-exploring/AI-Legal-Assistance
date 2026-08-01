@@ -1,0 +1,98 @@
+# Legal RAG Assistant
+
+A fast, privacy-focused **Legal Document RAG Assistant** powered by **FastAPI**, **LangChain**, **FAISS**, **HuggingFace Embeddings (FastEmbed)**, and **Groq Cloud API (Llama 3.3 70B)**.
+
+Upload legal PDFs (contracts, agreements, certificates) and ask natural-language questions. The assistant retrieves relevant clauses and generates concise, grounded answers with interactive page-level citations.
+
+---
+
+## Key Features
+
+- **Lightning-Fast Groq Inference:** Powered by Groq Cloud API (`llama-3.3-70b-versatile`) for sub-second response generation.
+- **Ultra-Lightweight Local Embeddings:** Fast, ONNX-based embedding generation using `FastEmbed (BAAI/bge-small-en-v1.5)` requiring <100MB RAM.
+- **Page-Level Clause Citations:** Every answer includes interactive monospace citation tags (e.g. `[contract.pdf · p.4]`) that expand to show the exact quoted text snippet.
+- **Minimalist Black & White UI:** Strict two-color editorial design with smooth Light/Dark theme switching (`data-theme`).
+- **Strict Legal Guardrails:** Custom prompt engineering prevents hallucinations and disclaims formal legal advice.
+
+---
+
+## Architecture Overview
+
+```text
+legal-rag-assistant/
+├── backend/
+│   ├── main.py                 # FastAPI REST API, endpoints, static file serving
+│   ├── config.py               # Env vars: GROQ_API_KEY, GROQ_MODEL, EMBED_MODEL, etc.
+│   ├── document_loader.py      # PyMuPDF text & page metadata loader + Text Splitter
+│   ├── vector_store.py         # FAISS vector store build / load / delete / manifest
+│   ├── rag_chain.py            # LangChain retriever chain, legal prompt & Groq Chat LLM
+│   └── models.py               # Pydantic request / response schemas
+├── data/
+│   ├── uploads/                # Raw uploaded PDF files
+│   └── faiss_index/            # Persisted FAISS vector index & manifest.json
+├── frontend/
+│   ├── index.html              # Minimalist HTML SPA
+│   ├── style.css               # Hand-rolled black & white CSS design system
+│   └── app.js                  # Vanilla JS upload, chat stream, citations, theme toggle
+├── .env                        # Environment configuration (API keys)
+├── .env.example
+├── .gitignore
+├── requirements.txt
+└── README.md
+```
+
+---
+
+## Quickstart Guide
+
+### 1. Get a Free Groq API Key
+
+1. Sign up for free at [console.groq.com](https://console.groq.com/keys).
+2. Create an API key (starts with `gsk_...`).
+
+### 2. Configure `.env` File
+
+Create or edit the `.env` file in the project root:
+
+```env
+GROQ_API_KEY=gsk_your_groq_api_key_here
+GROQ_MODEL=llama-3.3-70b-versatile
+CHUNK_SIZE=1000
+CHUNK_OVERLAP=150
+TOP_K=4
+```
+
+### 3. Install Python Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Run the Application Server
+
+Start the server using Uvicorn:
+
+```bash
+python -m uvicorn backend.main:app --reload
+```
+
+Open your browser and navigate to: **http://localhost:8000**
+
+---
+
+## Configuration Reference
+
+| Environment Variable | Default Value | Description |
+| :--- | :--- | :--- |
+| `GROQ_API_KEY` | *(Required)* | Groq API Key from console.groq.com |
+| `GROQ_MODEL` | `llama-3.3-70b-versatile` | Groq Cloud LLM model name |
+| `EMBED_MODEL` | `BAAI/bge-small-en-v1.5` | FastEmbed ONNX embedding model |
+| `CHUNK_SIZE` | `1000` | Text chunk size in characters |
+| `CHUNK_OVERLAP` | `150` | Overlap between consecutive text chunks |
+| `TOP_K` | `4` | Number of top relevant chunks retrieved per question |
+
+---
+
+## Legal Disclaimer
+
+This application is designed strictly for informational document analysis and text summarization. It is **not a substitute for professional legal advice**.

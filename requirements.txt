@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+langchain
+langchain-community
+langchain-groq
+fastembed
+faiss-cpu
+pymupdf
+python-dotenv
+pydantic
+python-multipart
