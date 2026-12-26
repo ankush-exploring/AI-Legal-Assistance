@@ -5,8 +5,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from backend.config import BASE_DIR, UPLOADS_DIR
+from backend.config import BASE_DIR, MAX_UPLOAD_MB, UPLOADS_DIR
 from backend.document_loader import load_and_split_pdf
+from backend.guardrails import is_valid_pdf_header
 from backend.models import (
     ChatRequest,
     ChatResponse,
@@ -90,12 +91,39 @@ async def upload_documents(files: List[UploadFile] = File(...)):
             })
             continue
 
-        # Save uploaded file
+        # Stream uploaded file with max size limit + %PDF- magic-byte validation
+        max_bytes = MAX_UPLOAD_MB * 1024 * 1024
+        bytes_written = 0
         try:
-            contents = await file.read()
+            first_chunk = await file.read(1024 * 1024)
+            if not is_valid_pdf_header(first_chunk[:5]):
+                results.append({
+                    "status": "error",
+                    "filename": filename,
+                    "detail": "Invalid PDF file (missing %PDF- header)."
+                })
+                continue
+
             with open(file_path, "wb") as f:
-                f.write(contents)
+                chunk = first_chunk
+                while chunk:
+                    bytes_written += len(chunk)
+                    if bytes_written > max_bytes:
+                        raise ValueError(f"File exceeds maximum size limit of {MAX_UPLOAD_MB} MB.")
+                    f.write(chunk)
+                    chunk = await file.read(1024 * 1024)
+        except ValueError as ve:
+            if file_path.exists():
+                file_path.unlink()
+            results.append({
+                "status": "error",
+                "filename": filename,
+                "detail": str(ve)
+            })
+            continue
         except Exception as e:
+            if file_path.exists():
+                file_path.unlink()
             results.append({
                 "status": "error",
                 "filename": filename,

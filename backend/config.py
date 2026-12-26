@@ -33,3 +33,8 @@ TOP_K = int(os.getenv("TOP_K", "4"))
 # Hybrid RAG Settings (Dense FAISS + Sparse BM25 + Reciprocal Rank Fusion)
 HYBRID_ENABLED = os.getenv("HYBRID_ENABLED", "true").strip().lower() in {"1", "true", "yes"}
 RRF_K = int(os.getenv("RRF_K", "60"))
+
+# AI Security & Guardrail Settings (lightweight, zero-cost local checks)
+MIN_SIMILARITY_THRESHOLD = float(os.getenv("MIN_SIMILARITY_THRESHOLD", "0.52"))
+MAX_UPLOAD_MB = int(os.getenv("MAX_UPLOAD_MB", "15"))
+PII_REDACTION_ENABLED = os.getenv("PII_REDACTION_ENABLED", "true").strip().lower() in {"1", "true", "yes"}

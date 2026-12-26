@@ -15,7 +15,19 @@ Upload legal PDFs (contracts, agreements, certificates) and ask natural-language
 - **Local `stdio` MCP Server (`backend/mcp_server.py`):** Exposes **5 composable tools**, **2 live resources**, and **1 legal audit prompt** using the official `mcp>=2.0.0` SDK (`MCPServer`)—free of cost ($0 hosting).
 - **Reproducible Evaluation Suite (`evals/`):** Compares Dense-Only FAISS vs. Hybrid RAG (`Recall@1`, `Recall@4`, `MRR`, latency `p50`/`p95`) on an isolated temp index without touching `data/`.
 - **Minimalist Black & White UI:** Strict two-color editorial design with FOUC-free Light/Dark theme switching (`data-theme`).
-- **Strict Legal Guardrails:** Context-only prompt rules at `temperature=0.1`, explicit refusal when answers are absent, and a persistent legal disclaimer.
+- **Programmatic AI Security & Guardrails (`backend/guardrails.py`):**
+  - **Relevance Score Gate:** Checks best dense FAISS similarity (`1 / (1 + L2)`) against `MIN_SIMILARITY_THRESHOLD` (empirically calibrated at `0.52`: all 15 in-domain queries scored `0.5803–0.7102`, while off-topic queries like *"Write a pasta recipe"* scored `0.4387–0.4765`), refusing off-topic questions at **$0 LLM cost**.
+  - **Local PII Redaction:** Regex-masks emails, SSNs, card numbers, and phone numbers locally (`[EMAIL_REDACTED]`, `[SSN_REDACTED]`, `[CARD_REDACTED]`, `[PHONE_REDACTED]`) before chunks or questions transit Groq/Gemini.
+  - **Prompt-Injection Hardening:** Uses separate `system` / `human` message roles, wraps retrieved text inside `<document_context>...</document_context>` XML delimiters, strips delimiter-breakout tags, and flags suspicious injection patterns.
+  - **PDF Upload Hardening:** Streams uploads in 1 MB chunks, enforces `MAX_UPLOAD_MB` (default `15 MB`), and verifies `%PDF-` magic bytes before saving.
+- **Strict Legal Prompt & Disclaimer:** Context-only rules at `temperature=0.1`, explicit refusal when answers are absent, and a persistent legal disclaimer.
+
+### Production / High-Scale Guardrails Roadmap
+For a 0-user portfolio deployment, the zero-cost local checks above avoid unnecessary latency and login friction. At higher user scale (1k–100k+ users), the recommended next layers are:
+1. **ML Safety Classifiers:** Llama Guard / NeMo Guardrails for nuanced prompt injection & policy enforcement.
+2. **NER-Based PII Redaction:** Microsoft Presidio for names, addresses, and jurisdiction-specific IDs (e.g., PAN/Aadhaar/passport numbers).
+3. **Output Groundedness Verification:** NLI / LLM-judge check confirming every claim and cited page exists in retrieved chunks.
+4. **API & Multi-Tenant Security:** JWT/OAuth2 auth, tenant-scoped vector DB (`pgvector`/Qdrant), Redis sliding-window rate limiting, ClamAV malware scanning for uploads, and encrypted S3 storage with audit logs.
 
 ---
 
@@ -57,7 +69,8 @@ Legal-RAG-Assistance-main/
 │   ├── config.py               # Env vars: GROQ_*, GEMINI_*, EMBED_MODEL, HYBRID_ENABLED, RRF_K
 │   ├── document_loader.py      # PyMuPDF text & 1-indexed page metadata loader + Text Splitter
 │   ├── vector_store.py         # FastEmbed ONNX adapter, cached FAISS + BM25 + RRF, page/outline helpers
-│   ├── rag_chain.py            # Hybrid retrieval, legal prompt, Groq -> Gemini automatic fallback
+│   ├── rag_chain.py            # Hybrid retrieval, security guardrails, Groq -> Gemini fallback
+│   ├── guardrails.py           # Local PII redaction, prompt-injection checks, %PDF- validation
 │   ├── mcp_server.py           # Local stdio MCP server (5 tools, 2 resources, 1 audit prompt)
 │   └── models.py               # Pydantic request / response schemas
 ├── evals/
@@ -150,6 +163,9 @@ Copy [`mcp_config.example.json`](mcp_config.example.json) into your client's MCP
 | `TOP_K` | `4` | Number of top relevant chunks retrieved per question |
 | `HYBRID_ENABLED` | `true` | Toggle Hybrid RAG (`FAISS + BM25 + RRF`) vs. Dense-only |
 | `RRF_K` | `60` | Reciprocal Rank Fusion smoothing constant |
+| `MIN_SIMILARITY_THRESHOLD` | `0.52` | Relevance score gate cutoff blocking off-topic queries before LLM call |
+| `MAX_UPLOAD_MB` | `15` | Maximum streamed PDF upload size in megabytes |
+| `PII_REDACTION_ENABLED` | `true` | Locally mask emails/SSNs/cards/phones before calling cloud LLMs |
 
 ---
 
