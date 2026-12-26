@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "legal-rag-assistant": {
+      "command": "python",
+      "args": ["-m", "backend.mcp_server"],
+      "cwd": "C:\\ABSOLUTE\\PATH\\TO\\Legal-RAG-Assistance-main",
+      "env": {
+        "PYTHONPATH": "C:\\ABSOLUTE\\PATH\\TO\\Legal-RAG-Assistance-main",
+        "HYBRID_ENABLED": "true",
+        "RRF_K": "60"
+      }
+    }
+  }
+}

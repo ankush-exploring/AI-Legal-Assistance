@@ -1,0 +1,936 @@
+{
+  "dataset_size": 18,
+  "answerable_queries": 15,
+  "negative_queries": 3,
+  "total_chunks_indexed": 8,
+  "index_build_ms": 11279.87,
+  "dense_only": {
+    "mode": "dense_only_faiss",
+    "total_queries": 15,
+    "k": 4,
+    "recall_at_1": 0.6,
+    "recall_at_4": 1.0,
+    "mrr": 0.7778,
+    "latency_ms_avg": 14.1,
+    "latency_ms_p50": 13.17,
+    "latency_ms_p95": 20.91,
+    "by_category": {
+      "semantic": {
+        "count": 8,
+        "recall_at_1": 0.625,
+        "recall_at_4": 1.0,
+        "mrr": 0.7917
+      },
+      "exact_clause": {
+        "count": 7,
+        "recall_at_1": 0.5714,
+        "recall_at_4": 1.0,
+        "mrr": 0.7619
+      }
+    },
+    "cases": [
+      {
+        "id": "sem_01",
+        "category": "semantic",
+        "expected": "sample_nda.pdf p.4",
+        "hit_rank": 1,
+        "latency_ms": 16.07,
+        "top_results": [
+          {
+            "filename": "sample_nda.pdf",
+            "page": 4,
+            "score": 0.6255684976754111
+          },
+          {
+            "filename": "sample_nda.pdf",
+            "page": 2,
+            "score": 0.6178089221183021
+          },
+          {
+            "filename": "sample_msa.pdf",
+            "page": 3,
+            "score": 0.5838387903247079
+          },
+          {
+            "filename": "sample_nda.pdf",
+            "page": 1,
+            "score": 0.5810100503020714
+          }
+        ]
+      },
+      {
+        "id": "sem_02",
+        "category": "semantic",
+        "expected": "sample_nda.pdf p.3",
+        "hit_rank": 1,
+        "latency_ms": 19.57,
+        "top_results": [
+          {
+            "filename": "sample_nda.pdf",
+            "page": 3,
+            "score": 0.7102167987498956
+          },
+          {
+            "filename": "sample_nda.pdf",
+            "page": 2,
+            "score": 0.6011446862854853
+          },
+          {
+            "filename": "sample_nda.pdf",
+            "page": 1,
+            "score": 0.5929177475310491
+          },
+          {
+            "filename": "sample_msa.pdf",
+            "page": 4,
+            "score": 0.5588487803383162
+          }
+        ]
+      },
+      {
+        "id": "sem_03",
+        "category": "semantic",
+        "expected": "sample_nda.pdf p.2",
+        "hit_rank": 1,
+        "latency_ms": 17.27,
+        "top_results": [
+          {
+            "filename": "sample_nda.pdf",
+            "page": 2,
+            "score": 0.5990488467931501
+          },
+          {
+            "filename": "sample_nda.pdf",
+            "page": 4,
+            "score": 0.5700796864435593
+          },
+          {
+            "filename": "sample_nda.pdf",
+            "page": 3,
+            "score": 0.5632250690845721
+          },
+          {
+            "filename": "sample_nda.pdf",
+            "page": 1,
+            "score": 0.5407382372656769
+          }
+        ]
+      },
+      {
+        "id": "sem_04",
+        "category": "semantic",
+        "expected": "sample_nda.pdf p.4",
+        "hit_rank": 2,
+        "latency_ms": 13.07,
+        "top_results": [
+          {
+            "filename": "sample_nda.pdf",
+            "page": 3,
+            "score": 0.5937400776222788
+          },
+          {
+            "filename": "sample_nda.pdf",
+            "page": 4,
+            "score": 0.5884330087272291
+          },
+          {
+            "filename": "sample_nda.pdf",
+            "page": 2,
+            "score": 0.5824773002731293
+          },
+          {
+            "filename": "sample_nda.pdf",
+            "page": 1,
+            "score": 0.5704992795656332
+          }
+        ]
+      },
+      {
+        "id": "sem_05",
+        "category": "semantic",
+        "expected": "sample_msa.pdf p.2",
+        "hit_rank": 1,
+        "latency_ms": 15.15,
+        "top_results": [
+          {
+            "filename": "sample_msa.pdf",
+            "page": 2,
+            "score": 0.6707974334182045
+          },
+          {
+            "filename": "sample_msa.pdf",
+            "page": 3,
+            "score": 0.6078240295826831
+          },
+          {
+            "filename": "sample_msa.pdf",
+            "page": 1,
+            "score": 0.5827719314918852
+          },
+          {
+            "filename": "sample_nda.pdf",
+            "page": 3,
+            "score": 0.5420385777106346
+          }
+        ]
+      },
+      {
+        "id": "sem_06",
+        "category": "semantic",
+        "expected": "sample_msa.pdf p.3",
+        "hit_rank": 1,
+        "latency_ms": 10.3,
+        "top_results": [
+          {
+            "filename": "sample_msa.pdf",
+            "page": 3,
+            "score": 0.5810069718207455
+          },
+          {
+            "filename": "sample_msa.pdf",
+            "page": 2,
+            "score": 0.5809465959156209
+          },
+          {
+            "filename": "sample_msa.pdf",
+            "page": 1,
+            "score": 0.5743242012727603
+          },
+          {
+            "filename": "sample_nda.pdf",
+            "page": 3,
+            "score": 0.5476887908935645
+          }
+        ]
+      },
+      {
+        "id": "sem_07",
+        "category": "semantic",
+        "expected": "sample_msa.pdf p.4",
+        "hit_rank": 3,
+        "latency_ms": 13.17,
+        "top_results": [
+          {
+            "filename": "sample_nda.pdf",
+            "page": 3,
+            "score": 0.5857942549606204
+          },
+          {
+            "filename": "sample_msa.pdf",
+            "page": 3,
+            "score": 0.5755929762985138
+          },
+          {
+            "filename": "sample_msa.pdf",
+            "page": 4,
+            "score": 0.5710471229493522
+          },
+          {
+            "filename": "sample_nda.pdf",
+            "page": 4,
+            "score": 0.5697265015208924
+          }
+        ]
+      },
+      {
+        "id": "sem_08",
+        "category": "semantic",
+        "expected": "sample_nda.pdf p.1",
+        "hit_rank": 2,
+        "latency_ms": 13.19,
+        "top_results": [
+          {
+            "filename": "sample_nda.pdf",
+            "page": 2,
+            "score": 0.6431417636094781
+          },
+          {
+            "filename": "sample_nda.pdf",
+            "page": 1,
+            "score": 0.6164208400101906
+          },
+          {
+            "filename": "sample_nda.pdf",
+            "page": 4,
+            "score": 0.5737606167602699
+          },
+          {
+            "filename": "sample_nda.pdf",
+            "page": 3,
+            "score": 0.5677177707823583
+          }
+        ]
+      },
+      {
+        "id": "exact_01",
+        "category": "exact_clause",
+        "expected": "sample_nda.pdf p.3",
+        "hit_rank": 1,
+        "latency_ms": 12.69,
+        "top_results": [
+          {
+            "filename": "sample_nda.pdf",
+            "page": 3,
+            "score": 0.6029302673422428
+          },
+          {
+            "filename": "sample_nda.pdf",
+            "page": 1,
+            "score": 0.5489699461066156
+          },
+          {
+            "filename": "sample_msa.pdf",
+            "page": 3,
+            "score": 0.5468497385327882
+          },
+          {
+            "filename": "sample_msa.pdf",
+            "page": 2,
+            "score": 0.544124536071454
+          }
+        ]
+      },
+      {
+        "id": "exact_02",
+        "category": "exact_clause",
+        "expected": "sample_msa.pdf p.1",
+        "hit_rank": 1,
+        "latency_ms": 20.91,
+        "top_results": [
+          {
+            "filename": "sample_msa.pdf",
+            "page": 1,
+            "score": 0.6370497953356268
+          },
+          {
+            "filename": "sample_msa.pdf",
+            "page": 3,
+            "score": 0.5701898897869114
+          },
+          {
+            "filename": "sample_msa.pdf",
+            "page": 2,
+            "score": 0.5343946554214941
+          },
+          {
+            "filename": "sample_msa.pdf",
+            "page": 4,
+            "score": 0.5341429712026241
+          }
+        ]
+      },
+      {
+        "id": "exact_03",
+        "category": "exact_clause",
+        "expected": "sample_msa.pdf p.2",
+        "hit_rank": 2,
+        "latency_ms": 11.34,
+        "top_results": [
+          {
+            "filename": "sample_nda.pdf",
+            "page": 3,
+            "score": 0.580319738673041
+          },
+          {
+            "filename": "sample_msa.pdf",
+            "page": 2,
+            "score": 0.5765736439713725
+          },
+          {
+            "filename": "sample_msa.pdf",
+            "page": 3,
+            "score": 0.565019971954463
+          },
+          {
+            "filename": "sample_msa.pdf",
+            "page": 4,
+            "score": 0.5620184406137027
+          }
+        ]
+      },
+      {
+        "id": "exact_04",
+        "category": "exact_clause",
+        "expected": "sample_msa.pdf p.4",
+        "hit_rank": 1,
+        "latency_ms": 12.15,
+        "top_results": [
+          {
+            "filename": "sample_msa.pdf",
+            "page": 4,
+            "score": 0.6077651953289516
+          },
+          {
+            "filename": "sample_nda.pdf",
+            "page": 4,
+            "score": 0.5996958558500852
+          },
+          {
+            "filename": "sample_msa.pdf",
+            "page": 3,
+            "score": 0.5782864157109886
+          },
+          {
+            "filename": "sample_nda.pdf",
+            "page": 2,
+            "score": 0.5666841372604328
+          }
+        ]
+      },
+      {
+        "id": "exact_05",
+        "category": "exact_clause",
+        "expected": "sample_msa.pdf p.3",
+        "hit_rank": 1,
+        "latency_ms": 10.49,
+        "top_results": [
+          {
+            "filename": "sample_msa.pdf",
+            "page": 3,
+            "score": 0.6324385970983365
+          },
+          {
+            "filename": "sample_msa.pdf",
+            "page": 1,
+            "score": 0.5415448687888247
+          },
+          {
+            "filename": "sample_msa.pdf",
+            "page": 2,
+            "score": 0.5171941010605903
+          },
+          {
+            "filename": "sample_nda.pdf",
+            "page": 2,
+            "score": 0.5145842910544766
+          }
+        ]
+      },
+      {
+        "id": "exact_06",
+        "category": "exact_clause",
+        "expected": "sample_msa.pdf p.3",
+        "hit_rank": 2,
+        "latency_ms": 13.74,
+        "top_results": [
+          {
+            "filename": "sample_nda.pdf",
+            "page": 2,
+            "score": 0.616702985153959
+          },
+          {
+            "filename": "sample_msa.pdf",
+            "page": 3,
+            "score": 0.6008811138158829
+          },
+          {
+            "filename": "sample_msa.pdf",
+            "page": 2,
+            "score": 0.5991474267240382
+          },
+          {
+            "filename": "sample_nda.pdf",
+            "page": 4,
+            "score": 0.5800975541615075
+          }
+        ]
+      },
+      {
+        "id": "exact_07",
+        "category": "exact_clause",
+        "expected": "sample_msa.pdf p.4",
+        "hit_rank": 3,
+        "latency_ms": 12.31,
+        "top_results": [
+          {
+            "filename": "sample_nda.pdf",
+            "page": 3,
+            "score": 0.5960198239673478
+          },
+          {
+            "filename": "sample_nda.pdf",
+            "page": 2,
+            "score": 0.5941179082757785
+          },
+          {
+            "filename": "sample_msa.pdf",
+            "page": 4,
+            "score": 0.5872472348333899
+          },
+          {
+            "filename": "sample_nda.pdf",
+            "page": 4,
+            "score": 0.5861404939398982
+          }
+        ]
+      }
+    ]
+  },
+  "hybrid_rrf": {
+    "mode": "hybrid_rrf",
+    "total_queries": 15,
+    "k": 4,
+    "recall_at_1": 0.8667,
+    "recall_at_4": 1.0,
+    "mrr": 0.9333,
+    "latency_ms_avg": 13.52,
+    "latency_ms_p50": 14.22,
+    "latency_ms_p95": 16.87,
+    "by_category": {
+      "semantic": {
+        "count": 8,
+        "recall_at_1": 0.75,
+        "recall_at_4": 1.0,
+        "mrr": 0.875
+      },
+      "exact_clause": {
+        "count": 7,
+        "recall_at_1": 1.0,
+        "recall_at_4": 1.0,
+        "mrr": 1.0
+      }
+    },
+    "cases": [
+      {
+        "id": "sem_01",
+        "category": "semantic",
+        "expected": "sample_nda.pdf p.4",
+        "hit_rank": 1,
+        "latency_ms": 16.66,
+        "top_results": [
+          {
+            "filename": "sample_nda.pdf",
+            "page": 4,
+            "score": 0.032787
+          },
+          {
+            "filename": "sample_nda.pdf",
+            "page": 2,
+            "score": 0.032258
+          },
+          {
+            "filename": "sample_msa.pdf",
+            "page": 3,
+            "score": 0.031746
+          },
+          {
+            "filename": "sample_msa.pdf",
+            "page": 2,
+            "score": 0.030777
+          }
+        ]
+      },
+      {
+        "id": "sem_02",
+        "category": "semantic",
+        "expected": "sample_nda.pdf p.3",
+        "hit_rank": 1,
+        "latency_ms": 14.66,
+        "top_results": [
+          {
+            "filename": "sample_nda.pdf",
+            "page": 3,
+            "score": 0.032787
+          },
+          {
+            "filename": "sample_nda.pdf",
+            "page": 2,
+            "score": 0.032258
+          },
+          {
+            "filename": "sample_nda.pdf",
+            "page": 1,
+            "score": 0.031498
+          },
+          {
+            "filename": "sample_msa.pdf",
+            "page": 4,
+            "score": 0.031498
+          }
+        ]
+      },
+      {
+        "id": "sem_03",
+        "category": "semantic",
+        "expected": "sample_nda.pdf p.2",
+        "hit_rank": 1,
+        "latency_ms": 10.88,
+        "top_results": [
+          {
+            "filename": "sample_nda.pdf",
+            "page": 2,
+            "score": 0.032787
+          },
+          {
+            "filename": "sample_nda.pdf",
+            "page": 1,
+            "score": 0.031754
+          },
+          {
+            "filename": "sample_nda.pdf",
+            "page": 4,
+            "score": 0.031281
+          },
+          {
+            "filename": "sample_msa.pdf",
+            "page": 3,
+            "score": 0.031258
+          }
+        ]
+      },
+      {
+        "id": "sem_04",
+        "category": "semantic",
+        "expected": "sample_nda.pdf p.4",
+        "hit_rank": 1,
+        "latency_ms": 14.3,
+        "top_results": [
+          {
+            "filename": "sample_nda.pdf",
+            "page": 4,
+            "score": 0.032258
+          },
+          {
+            "filename": "sample_nda.pdf",
+            "page": 1,
+            "score": 0.032018
+          },
+          {
+            "filename": "sample_nda.pdf",
+            "page": 2,
+            "score": 0.031746
+          },
+          {
+            "filename": "sample_nda.pdf",
+            "page": 3,
+            "score": 0.031545
+          }
+        ]
+      },
+      {
+        "id": "sem_05",
+        "category": "semantic",
+        "expected": "sample_msa.pdf p.2",
+        "hit_rank": 1,
+        "latency_ms": 14.41,
+        "top_results": [
+          {
+            "filename": "sample_msa.pdf",
+            "page": 2,
+            "score": 0.032787
+          },
+          {
+            "filename": "sample_msa.pdf",
+            "page": 3,
+            "score": 0.031754
+          },
+          {
+            "filename": "sample_msa.pdf",
+            "page": 1,
+            "score": 0.031746
+          },
+          {
+            "filename": "sample_nda.pdf",
+            "page": 2,
+            "score": 0.031281
+          }
+        ]
+      },
+      {
+        "id": "sem_06",
+        "category": "semantic",
+        "expected": "sample_msa.pdf p.3",
+        "hit_rank": 1,
+        "latency_ms": 12.62,
+        "top_results": [
+          {
+            "filename": "sample_msa.pdf",
+            "page": 3,
+            "score": 0.032787
+          },
+          {
+            "filename": "sample_msa.pdf",
+            "page": 2,
+            "score": 0.032258
+          },
+          {
+            "filename": "sample_msa.pdf",
+            "page": 1,
+            "score": 0.031746
+          },
+          {
+            "filename": "sample_msa.pdf",
+            "page": 4,
+            "score": 0.03101
+          }
+        ]
+      },
+      {
+        "id": "sem_07",
+        "category": "semantic",
+        "expected": "sample_msa.pdf p.4",
+        "hit_rank": 2,
+        "latency_ms": 16.42,
+        "top_results": [
+          {
+            "filename": "sample_nda.pdf",
+            "page": 2,
+            "score": 0.031514
+          },
+          {
+            "filename": "sample_msa.pdf",
+            "page": 4,
+            "score": 0.031498
+          },
+          {
+            "filename": "sample_nda.pdf",
+            "page": 4,
+            "score": 0.031498
+          },
+          {
+            "filename": "sample_msa.pdf",
+            "page": 3,
+            "score": 0.031281
+          }
+        ]
+      },
+      {
+        "id": "sem_08",
+        "category": "semantic",
+        "expected": "sample_nda.pdf p.1",
+        "hit_rank": 2,
+        "latency_ms": 13.89,
+        "top_results": [
+          {
+            "filename": "sample_nda.pdf",
+            "page": 2,
+            "score": 0.032522
+          },
+          {
+            "filename": "sample_nda.pdf",
+            "page": 1,
+            "score": 0.032522
+          },
+          {
+            "filename": "sample_nda.pdf",
+            "page": 3,
+            "score": 0.031498
+          },
+          {
+            "filename": "sample_msa.pdf",
+            "page": 3,
+            "score": 0.03101
+          }
+        ]
+      },
+      {
+        "id": "exact_01",
+        "category": "exact_clause",
+        "expected": "sample_nda.pdf p.3",
+        "hit_rank": 1,
+        "latency_ms": 15.05,
+        "top_results": [
+          {
+            "filename": "sample_nda.pdf",
+            "page": 3,
+            "score": 0.032787
+          },
+          {
+            "filename": "sample_nda.pdf",
+            "page": 1,
+            "score": 0.032258
+          },
+          {
+            "filename": "sample_msa.pdf",
+            "page": 1,
+            "score": 0.031025
+          },
+          {
+            "filename": "sample_msa.pdf",
+            "page": 3,
+            "score": 0.015873
+          }
+        ]
+      },
+      {
+        "id": "exact_02",
+        "category": "exact_clause",
+        "expected": "sample_msa.pdf p.1",
+        "hit_rank": 1,
+        "latency_ms": 16.87,
+        "top_results": [
+          {
+            "filename": "sample_msa.pdf",
+            "page": 1,
+            "score": 0.032787
+          },
+          {
+            "filename": "sample_msa.pdf",
+            "page": 3,
+            "score": 0.032258
+          },
+          {
+            "filename": "sample_msa.pdf",
+            "page": 2,
+            "score": 0.031746
+          },
+          {
+            "filename": "sample_nda.pdf",
+            "page": 3,
+            "score": 0.03101
+          }
+        ]
+      },
+      {
+        "id": "exact_03",
+        "category": "exact_clause",
+        "expected": "sample_msa.pdf p.2",
+        "hit_rank": 1,
+        "latency_ms": 9.6,
+        "top_results": [
+          {
+            "filename": "sample_msa.pdf",
+            "page": 2,
+            "score": 0.032522
+          },
+          {
+            "filename": "sample_nda.pdf",
+            "page": 3,
+            "score": 0.016393
+          },
+          {
+            "filename": "sample_msa.pdf",
+            "page": 3,
+            "score": 0.015873
+          },
+          {
+            "filename": "sample_msa.pdf",
+            "page": 4,
+            "score": 0.015625
+          }
+        ]
+      },
+      {
+        "id": "exact_04",
+        "category": "exact_clause",
+        "expected": "sample_msa.pdf p.4",
+        "hit_rank": 1,
+        "latency_ms": 11.69,
+        "top_results": [
+          {
+            "filename": "sample_msa.pdf",
+            "page": 4,
+            "score": 0.032787
+          },
+          {
+            "filename": "sample_msa.pdf",
+            "page": 2,
+            "score": 0.031514
+          },
+          {
+            "filename": "sample_nda.pdf",
+            "page": 1,
+            "score": 0.030579
+          },
+          {
+            "filename": "sample_msa.pdf",
+            "page": 1,
+            "score": 0.03055
+          }
+        ]
+      },
+      {
+        "id": "exact_05",
+        "category": "exact_clause",
+        "expected": "sample_msa.pdf p.3",
+        "hit_rank": 1,
+        "latency_ms": 11.02,
+        "top_results": [
+          {
+            "filename": "sample_msa.pdf",
+            "page": 3,
+            "score": 0.032787
+          },
+          {
+            "filename": "sample_msa.pdf",
+            "page": 1,
+            "score": 0.031754
+          },
+          {
+            "filename": "sample_nda.pdf",
+            "page": 2,
+            "score": 0.031754
+          },
+          {
+            "filename": "sample_nda.pdf",
+            "page": 1,
+            "score": 0.031258
+          }
+        ]
+      },
+      {
+        "id": "exact_06",
+        "category": "exact_clause",
+        "expected": "sample_msa.pdf p.3",
+        "hit_rank": 1,
+        "latency_ms": 10.48,
+        "top_results": [
+          {
+            "filename": "sample_msa.pdf",
+            "page": 3,
+            "score": 0.032522
+          },
+          {
+            "filename": "sample_nda.pdf",
+            "page": 2,
+            "score": 0.032266
+          },
+          {
+            "filename": "sample_nda.pdf",
+            "page": 3,
+            "score": 0.031514
+          },
+          {
+            "filename": "sample_nda.pdf",
+            "page": 4,
+            "score": 0.03125
+          }
+        ]
+      },
+      {
+        "id": "exact_07",
+        "category": "exact_clause",
+        "expected": "sample_msa.pdf p.4",
+        "hit_rank": 1,
+        "latency_ms": 14.22,
+        "top_results": [
+          {
+            "filename": "sample_msa.pdf",
+            "page": 4,
+            "score": 0.032266
+          },
+          {
+            "filename": "sample_nda.pdf",
+            "page": 2,
+            "score": 0.031754
+          },
+          {
+            "filename": "sample_nda.pdf",
+            "page": 3,
+            "score": 0.031319
+          },
+          {
+            "filename": "sample_nda.pdf",
+            "page": 1,
+            "score": 0.030835
+          }
+        ]
+      }
+    ]
+  },
+  "delta_hybrid_minus_dense": {
+    "recall_at_1_delta": 0.2667,
+    "recall_at_4_delta": 0.0,
+    "mrr_delta": 0.1555
+  }
+}

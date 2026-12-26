@@ -3,8 +3,11 @@ uvicorn[standard]
 langchain
 langchain-community
 langchain-groq
+langchain-google-genai
 fastembed
 faiss-cpu
+rank-bm25
+mcp>=2.0.0
 pymupdf
 python-dotenv
 pydantic

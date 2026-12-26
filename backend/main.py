@@ -20,6 +20,7 @@ from backend.vector_store import (
     add_documents_to_index,
     delete_document_from_index,
     load_manifest,
+    safe_upload_path,
 )
 
 app = FastAPI(
@@ -78,8 +79,16 @@ async def upload_documents(files: List[UploadFile] = File(...)):
             })
             continue
 
-        filename = file.filename
-        file_path = UPLOADS_DIR / filename
+        try:
+            file_path = safe_upload_path(file.filename)
+            filename = file_path.name
+        except ValueError as e:
+            results.append({
+                "status": "error",
+                "filename": file.filename,
+                "detail": str(e)
+            })
+            continue
 
         # Save uploaded file
         try:
@@ -98,6 +107,8 @@ async def upload_documents(files: List[UploadFile] = File(...)):
         try:
             chunks = load_and_split_pdf(file_path, filename)
             if not chunks:
+                if file_path.exists():
+                    file_path.unlink()
                 results.append({
                     "status": "error",
                     "filename": filename,

@@ -15,13 +15,21 @@ MANIFEST_PATH = INDEX_DIR / "manifest.json"
 UPLOADS_DIR.mkdir(parents=True, exist_ok=True)
 INDEX_DIR.mkdir(parents=True, exist_ok=True)
 
-# Groq API Settings
+# Groq API Settings (Primary LLM)
 GROQ_API_KEY = os.getenv("GROQ_API_KEY", "").strip()
 GROQ_MODEL = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
 
-# Embedding Settings (Local Sentence-Transformers, fast & no Ollama needed)
-EMBED_MODEL = os.getenv("EMBED_MODEL", "all-MiniLM-L6-v2")
+# Gemini API Settings (Fallback LLM)
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+
+# Embedding Settings (Local ONNX FastEmbed)
+EMBED_MODEL = os.getenv("EMBED_MODEL", "BAAI/bge-small-en-v1.5")
 
 CHUNK_SIZE = int(os.getenv("CHUNK_SIZE", "1000"))
 CHUNK_OVERLAP = int(os.getenv("CHUNK_OVERLAP", "150"))
 TOP_K = int(os.getenv("TOP_K", "4"))
+
+# Hybrid RAG Settings (Dense FAISS + Sparse BM25 + Reciprocal Rank Fusion)
+HYBRID_ENABLED = os.getenv("HYBRID_ENABLED", "true").strip().lower() in {"1", "true", "yes"}
+RRF_K = int(os.getenv("RRF_K", "60"))

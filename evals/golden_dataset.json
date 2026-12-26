@@ -1,0 +1,164 @@
+[
+  {
+    "id": "sem_01",
+    "category": "semantic",
+    "answerable": true,
+    "question": "Which state's laws control this confidentiality agreement and where are lawsuits filed?",
+    "expected_filename": "sample_nda.pdf",
+    "expected_page": 4,
+    "expected_keywords": ["Delaware", "Wilmington"]
+  },
+  {
+    "id": "sem_02",
+    "category": "semantic",
+    "answerable": true,
+    "question": "How long do general secrecy duties last after the NDA ends?",
+    "expected_filename": "sample_nda.pdf",
+    "expected_page": 3,
+    "expected_keywords": ["five (5) years", "trade secrets"]
+  },
+  {
+    "id": "sem_03",
+    "category": "semantic",
+    "answerable": true,
+    "question": "What happens if a judge or subpoena forces someone to reveal secret information?",
+    "expected_filename": "sample_nda.pdf",
+    "expected_page": 2,
+    "expected_keywords": ["five (5) business days", "protective order"]
+  },
+  {
+    "id": "sem_04",
+    "category": "semantic",
+    "answerable": true,
+    "question": "Can the disclosing party stop a leak quickly without depositing money as security?",
+    "expected_filename": "sample_nda.pdf",
+    "expected_page": 4,
+    "expected_keywords": ["injunctive", "bond"]
+  },
+  {
+    "id": "sem_05",
+    "category": "semantic",
+    "answerable": true,
+    "question": "Who owns the custom software built under a statement of work once paid for?",
+    "expected_filename": "sample_msa.pdf",
+    "expected_page": 2,
+    "expected_keywords": ["Client", "Work Made for Hire"]
+  },
+  {
+    "id": "sem_06",
+    "category": "semantic",
+    "answerable": true,
+    "question": "What penalty or credit applies if the hosted software goes down too often?",
+    "expected_filename": "sample_msa.pdf",
+    "expected_page": 3,
+    "expected_keywords": ["99.5%", "10%", "service credit"]
+  },
+  {
+    "id": "sem_07",
+    "category": "semantic",
+    "answerable": true,
+    "question": "If the client wants to walk away early without any breach, how much advance warning is required?",
+    "expected_filename": "sample_msa.pdf",
+    "expected_page": 4,
+    "expected_keywords": ["sixty (60) days", "convenience"]
+  },
+  {
+    "id": "sem_08",
+    "category": "semantic",
+    "answerable": true,
+    "question": "What situations exclude information from being treated as confidential?",
+    "expected_filename": "sample_nda.pdf",
+    "expected_page": 1,
+    "expected_keywords": ["publicly available", "independently developed"]
+  },
+  {
+    "id": "exact_01",
+    "category": "exact_clause",
+    "answerable": true,
+    "question": "What does Reference Code NDA-302 require?",
+    "expected_filename": "sample_nda.pdf",
+    "expected_page": 3,
+    "expected_keywords": ["NDA-302", "ten (10) business days", "destruction"]
+  },
+  {
+    "id": "exact_02",
+    "category": "exact_clause",
+    "answerable": true,
+    "question": "Summarize Invoice Code INV-45 payment timeline and interest rate.",
+    "expected_filename": "sample_msa.pdf",
+    "expected_page": 1,
+    "expected_keywords": ["INV-45", "forty-five (45)", "1.5%"]
+  },
+  {
+    "id": "exact_03",
+    "category": "exact_clause",
+    "answerable": true,
+    "question": "Explain Clause REF-250K dollar cap.",
+    "expected_filename": "sample_msa.pdf",
+    "expected_page": 2,
+    "expected_keywords": ["REF-250K", "$250,000"]
+  },
+  {
+    "id": "exact_04",
+    "category": "exact_clause",
+    "answerable": true,
+    "question": "What is specified under Rule AAA-801?",
+    "expected_filename": "sample_msa.pdf",
+    "expected_page": 4,
+    "expected_keywords": ["AAA-801", "New York City", "arbitration"]
+  },
+  {
+    "id": "exact_05",
+    "category": "exact_clause",
+    "answerable": true,
+    "question": "What uptime percentage is required by SLA-99.9?",
+    "expected_filename": "sample_msa.pdf",
+    "expected_page": 3,
+    "expected_keywords": ["SLA-99.9", "99.9%"]
+  },
+  {
+    "id": "exact_06",
+    "category": "exact_clause",
+    "answerable": true,
+    "question": "Look up Section 7.1 patent and copyright protection obligations.",
+    "expected_filename": "sample_msa.pdf",
+    "expected_page": 3,
+    "expected_keywords": ["Section 7.1", "indemnify", "patent"]
+  },
+  {
+    "id": "exact_07",
+    "category": "exact_clause",
+    "answerable": true,
+    "question": "What does Section 8.2 say about curing a material breach?",
+    "expected_filename": "sample_msa.pdf",
+    "expected_page": 4,
+    "expected_keywords": ["Section 8.2", "thirty (30) days"]
+  },
+  {
+    "id": "neg_01",
+    "category": "negative_refusal",
+    "answerable": false,
+    "question": "What is the employee dental insurance coverage under these agreements?",
+    "expected_filename": null,
+    "expected_page": null,
+    "expected_keywords": []
+  },
+  {
+    "id": "neg_02",
+    "category": "negative_refusal",
+    "answerable": false,
+    "question": "What is the monthly office rent amount in San Francisco?",
+    "expected_filename": null,
+    "expected_page": null,
+    "expected_keywords": []
+  },
+  {
+    "id": "neg_03",
+    "category": "negative_refusal",
+    "answerable": false,
+    "question": "Which stock option vesting schedule applies to executives?",
+    "expected_filename": null,
+    "expected_page": null,
+    "expected_keywords": []
+  }
+]
