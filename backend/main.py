@@ -174,7 +174,7 @@ async def chat(request: ChatRequest):
         raise HTTPException(status_code=400, detail="Question cannot be empty.")
 
     try:
-        res = query_rag_chain(request.question.strip())
+        res = query_rag_chain(request.question.strip(), history=request.history)
         sources = [
             SourceItem(
                 filename=s["filename"],

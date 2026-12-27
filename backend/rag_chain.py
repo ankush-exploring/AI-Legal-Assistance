@@ -1,5 +1,5 @@
 import logging
-from typing import Any, Callable, Dict, List, Tuple
+from typing import Any, Callable, Dict, List, Optional, Tuple
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from langchain_groq import ChatGroq
@@ -38,13 +38,28 @@ Strict Security & Grounding Rules:
 4. Do not provide formal legal advice — only summarize and explain what the context explicitly states.
 5. Note that sensitive PII may appear as placeholders such as [EMAIL_REDACTED] or [SSN_REDACTED]; do not attempt to guess redacted values."""
 
-LEGAL_HUMAN_TEMPLATE = """<document_context>
+MAX_HISTORY_MESSAGES = 6  # Last 3 turns (user + assistant) for bounded token usage
+
+LEGAL_HUMAN_TEMPLATE = """{history_section}<document_context>
 {context}
 </document_context>
 
 Question: {question}
 
 Answer:"""
+
+CONDENSE_SYSTEM_PROMPT = """Rewrite the user's latest follow-up question into a single standalone search query using the conversation history.
+Rules:
+1. Resolve pronouns (e.g., "it", "its", "they", "that clause") and include any contract filename or topic referenced earlier.
+2. Do NOT answer the question. Output ONLY the rewritten standalone query text.
+3. If the latest question is already standalone, return it unchanged."""
+
+CONDENSE_HUMAN_TEMPLATE = """Conversation History:
+{history}
+
+Latest Question: {question}
+
+Standalone Query:"""
 
 # Backward-compatible combined template reference for eval scripts
 LEGAL_PROMPT_TEMPLATE = f"{LEGAL_SYSTEM_PROMPT}\n\n{LEGAL_HUMAN_TEMPLATE}"
@@ -92,9 +107,14 @@ def get_gemini_llm():
     )
 
 
-def _invoke_with_fallback(prompt: ChatPromptTemplate, context_str: str, question: str) -> str:
+def _invoke_with_fallback(
+    prompt: ChatPromptTemplate,
+    context_str: str = "",
+    question: str = "",
+    extra_payload: Optional[Dict[str, Any]] = None,
+) -> str:
     """
-    Executes the RAG prompt against configured LLM providers in priority order:
+    Executes a prompt against configured LLM providers in priority order:
     1. Primary: Groq (llama-3.3-70b-versatile)
     2. Fallback: Gemini (gemini-2.5-flash)
     """
@@ -112,7 +132,7 @@ def _invoke_with_fallback(prompt: ChatPromptTemplate, context_str: str, question
 
     errors: List[str] = []
     parser = StrOutputParser()
-    payload = {"context": context_str, "question": question}
+    payload = extra_payload if extra_payload is not None else {"context": context_str, "question": question}
 
     for idx, (provider_name, llm_factory) in enumerate(providers):
         try:
@@ -129,13 +149,76 @@ def _invoke_with_fallback(prompt: ChatPromptTemplate, context_str: str, question
     )
 
 
-def query_rag_chain(question: str) -> Dict[str, Any]:
+def _format_history(history: Optional[List[Any]], current_question: str) -> str:
+    """
+    Formats recent chat turns (sliding window) while:
+    1. Stripping the trailing duplicate user message sent by frontend/app.js.
+    2. Redacting PII locally before external LLM transit.
+    3. Escaping <document_context> delimiter tags.
+    """
+    if not history:
+        return ""
+
+    normalized: List[Tuple[str, str]] = []
+    for msg in history:
+        if isinstance(msg, dict):
+            role = str(msg.get("role", "")).strip().lower()
+            content = str(msg.get("content", "")).strip()
+        else:
+            role = str(getattr(msg, "role", "")).strip().lower()
+            content = str(getattr(msg, "content", "")).strip()
+        if role in {"user", "assistant"} and content:
+            normalized.append((role, content))
+
+    # Frontend appends the current question to chatHistory before calling /api/chat
+    if normalized and normalized[-1][0] == "user" and normalized[-1][1] == current_question.strip():
+        normalized.pop()
+
+    if not normalized:
+        return ""
+
+    recent = normalized[-MAX_HISTORY_MESSAGES:]
+    lines: List[str] = []
+    for role, content in recent:
+        safe_content = sanitize_context_delimiters(content)
+        if PII_REDACTION_ENABLED:
+            safe_content, _ = redact_pii(safe_content)
+        label = "User" if role == "user" else "Assistant"
+        lines.append(f"{label}: {safe_content}")
+    return "\n".join(lines)
+
+
+def _condense_question_with_history(history_str: str, question: str) -> str:
+    """Rewrites follow-up queries into standalone retrieval queries when history is present."""
+    if not history_str:
+        return question
+
+    try:
+        condense_prompt = ChatPromptTemplate.from_messages([
+            ("system", CONDENSE_SYSTEM_PROMPT),
+            ("human", CONDENSE_HUMAN_TEMPLATE),
+        ])
+        llm_question = redact_pii(question)[0] if PII_REDACTION_ENABLED else question
+        rewritten = _invoke_with_fallback(
+            condense_prompt,
+            extra_payload={"history": history_str, "question": llm_question},
+        ).strip()
+        if rewritten:
+            logger.info("Condensed follow-up query: %r -> %r", question, rewritten)
+            return rewritten
+    except Exception as exc:
+        logger.warning("Query condensation failed (%s); using original question.", exc)
+
+    return question
+
+
+def query_rag_chain(question: str, history: Optional[List[Any]] = None) -> Dict[str, Any]:
     """
     Queries the RAG chain:
-    1. Loads FAISS index and retrieves top_k relevant text chunks.
-    2. Formats prompt context.
-    3. Invokes primary Groq LLM with automatic fallback to Gemini on failure.
-    4. Extracts source metadata (filename, page, snippet) for citation.
+    1. If prior history exists, rewrites follow-up questions into a standalone query.
+    2. Checks relevance score gate and retrieves top_k chunks via Hybrid RAG.
+    3. Applies prompt-injection sanitization and local PII redaction.
+    4. Invokes Groq LLM with automatic fallback to Gemini on failure.
     """
     manifest = load_manifest()
     if not manifest.get("documents"):
@@ -151,9 +234,13 @@ def query_rag_chain(question: str) -> Dict[str, Any]:
             "sources": []
         }
 
+    # Build bounded, PII-redacted history; rewrite follow-up ONLY when history exists (+0 cost on turn 1)
+    history_str = _format_history(history, question)
+    search_query = _condense_question_with_history(history_str, question)
+
     try:
         # 1. Relevance score gate (best dense FAISS similarity) — blocks off-topic queries at $0 LLM cost
-        best_dense = hybrid_search(question, k=1, use_hybrid=False, vector_store=vector_store)
+        best_dense = hybrid_search(search_query, k=1, use_hybrid=False, vector_store=vector_store)
         best_sim = best_dense[0][1] if best_dense else 0.0
         if best_sim < MIN_SIMILARITY_THRESHOLD:
             logger.info(
@@ -167,7 +254,7 @@ def query_rag_chain(question: str) -> Dict[str, Any]:
             }
 
         # 2. Retrieve top K relevant chunks via Hybrid RAG (FAISS + BM25 + RRF)
-        scored_docs = hybrid_search(question, k=TOP_K, vector_store=vector_store)
+        scored_docs = hybrid_search(search_query, k=TOP_K, vector_store=vector_store)
         docs = [doc for doc, _ in scored_docs]
     except Exception as e:
         raise RuntimeError(f"Error performing hybrid retrieval on vector store: {str(e)}")
@@ -223,11 +310,23 @@ def query_rag_chain(question: str) -> Dict[str, Any]:
 
     context_str = "\n\n".join(context_blocks)
 
+    history_section = (
+        f"Recent Conversation History (for resolving follow-up references only):\n{history_str}\n\n"
+        if history_str
+        else ""
+    )
     prompt = ChatPromptTemplate.from_messages([
         ("system", LEGAL_SYSTEM_PROMPT),
         ("human", LEGAL_HUMAN_TEMPLATE),
     ])
-    raw_answer = _invoke_with_fallback(prompt, context_str, llm_question)
+    raw_answer = _invoke_with_fallback(
+        prompt,
+        extra_payload={
+            "history_section": history_section,
+            "context": context_str,
+            "question": llm_question,
+        },
+    )
 
     return {
         "answer": raw_answer.strip(),
