@@ -28,7 +28,8 @@ Upload legal PDFs (contracts, agreements, certificates) and ask natural-language
 - **Automatic LLM Fallback (Groq $\rightarrow$ Gemini):** Primary inference via Groq Cloud (`llama-3.3-70b-versatile`); automatically falls back to Google Gemini (`gemini-3.5-flash-lite`) on rate limits, timeouts, or outages.
 - **Ultra-Lightweight Local Embeddings:** Direct `fastembed.TextEmbedding` adapter running `BAAI/bge-small-en-v1.5` on **ONNX Runtime** (no PyTorch required), cached as a singleton with in-memory FAISS & BM25 caching.
 - **Page-Level Clause Citations:** Every answer includes interactive monospace citation tags (e.g. `[contract.pdf · p.4]`) that expand to show the exact quoted text snippet.
-- **Local `stdio` MCP Server (`backend/mcp_server.py`):** Exposes **5 composable tools**, **2 live resources**, and **1 legal audit prompt** using the official `mcp>=2.0.0` SDK (`MCPServer`)—free of cost ($0 hosting).
+- **Local `stdio` MCP Server (`backend/mcp_server.py`):** Exposes **5 composable tools**, **2 live resources**, and **1 legal audit prompt** using the official `mcp>=2.0.0` SDK (`MCPServer`)—free of cost ($0 hosting), lazy-loaded for fast handshake (`27.2s → ~1.9s`), and verified live in Cursor & MCP Inspector.
+- **Sliding-Window Query-Rewriting History:** Supports multi-turn follow-up questions (`MAX_HISTORY_MESSAGES=6` with zero extra LLM calls on turn 1), stripping duplicate client messages and redacting PII locally before rewriting pronouns into standalone search queries.
 - **Reproducible Evaluation Suite (`evals/`):** Compares Dense-Only FAISS vs. Hybrid RAG (`Recall@1`, `Recall@4`, `MRR`, latency `p50`/`p95`) on an isolated temp index without touching `data/`.
 - **Minimalist Black & White UI:** Strict two-color editorial design with FOUC-free Light/Dark theme switching (`data-theme`).
 - **Programmatic AI Security & Guardrails (`backend/guardrails.py`):**
