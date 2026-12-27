@@ -1,15 +1,31 @@
 # Legal RAG Assistant
 
-A fast, privacy-focused **Legal Document RAG Assistant** powered by **FastAPI**, **LangChain**, **Hybrid RAG (FAISS + BM25 + RRF)**, **FastEmbed ONNX**, **Groq Cloud API (`llama-3.3-70b-versatile`)** with **automatic Gemini fallback (`gemini-2.5-flash`)**, an automated **Evals suite**, and a local **Model Context Protocol (MCP) Server**.
+A fast, privacy-focused **Legal Document RAG Assistant** powered by **FastAPI**, **LangChain**, **Hybrid RAG (FAISS + BM25 + RRF)**, **FastEmbed ONNX**, **Groq Cloud API (`llama-3.3-70b-versatile`)** with **automatic Gemini fallback (`gemini-3.5-flash-lite`)**, an automated **Evals suite**, and a local **Model Context Protocol (MCP) Server**.
 
 Upload legal PDFs (contracts, agreements, certificates) and ask natural-language questions through the web UI **or** plug Claude Desktop / Cursor / VS Code directly into your local contract index via MCP.
+
+---
+
+## Screenshots
+
+### 1. Minimalist Web UI with Grounded Answers & Interactive Page Citations
+![Legal RAG Assistant Web UI](docs/screenshots/ui-demo.png)
+
+### 2. Local `stdio` MCP Server Live in Cursor Agent
+![Cursor Agent calling legal-rag-assistant MCP tools live](docs/screenshots/cursor-mcp-demo.png)
+
+### 3. Local `stdio` MCP Server (`compare_contracts` Live in MCP Inspector)
+![MCP Inspector showing compare_contracts live response](docs/screenshots/mcp-inspector.jpg)
+
+### 4. Reproducible Evals: Dense-Only FAISS vs. Hybrid RAG (FAISS + BM25 + RRF)
+![Evaluation benchmark results comparing Dense vs Hybrid RAG](docs/screenshots/eval-results.jpg)
 
 ---
 
 ## Key Features
 
 - **Hybrid RAG (Dense + Sparse + RRF):** Combines **FAISS** semantic search (`BAAI/bge-small-en-v1.5`) with **BM25** (`rank-bm25`) exact keyword/clause-number search (`NDA-302`, `Section 7.1`, `$250,000`), fused via **Reciprocal Rank Fusion (RRF)** (`RRF_K=60`).
-- **Automatic LLM Fallback (Groq $\rightarrow$ Gemini):** Primary inference via Groq Cloud (`llama-3.3-70b-versatile`); automatically falls back to Google Gemini (`gemini-2.5-flash`) on rate limits, timeouts, or outages.
+- **Automatic LLM Fallback (Groq $\rightarrow$ Gemini):** Primary inference via Groq Cloud (`llama-3.3-70b-versatile`); automatically falls back to Google Gemini (`gemini-3.5-flash-lite`) on rate limits, timeouts, or outages.
 - **Ultra-Lightweight Local Embeddings:** Direct `fastembed.TextEmbedding` adapter running `BAAI/bge-small-en-v1.5` on **ONNX Runtime** (no PyTorch required), cached as a singleton with in-memory FAISS & BM25 caching.
 - **Page-Level Clause Citations:** Every answer includes interactive monospace citation tags (e.g. `[contract.pdf · p.4]`) that expand to show the exact quoted text snippet.
 - **Local `stdio` MCP Server (`backend/mcp_server.py`):** Exposes **5 composable tools**, **2 live resources**, and **1 legal audit prompt** using the official `mcp>=2.0.0` SDK (`MCPServer`)—free of cost ($0 hosting).
@@ -85,6 +101,7 @@ Legal-RAG-Assistance-main/
 │   ├── index.html              # Minimalist HTML SPA with FOUC-free theme init
 │   ├── style.css               # Hand-rolled black & white CSS design system
 │   └── app.js                  # Vanilla JS upload, chat, citations, XSS escaping, theme toggle
+├── docs/screenshots/           # README demo screenshots (UI, MCP Inspector, Evals)
 ├── mcp_config.example.json     # Copy-paste Claude Desktop / Cursor MCP config
 ├── .env.example
 ├── .gitignore
@@ -107,7 +124,7 @@ Copy `.env.example` to `.env` and set your keys:
 GROQ_API_KEY=gsk_your_groq_api_key_here
 GROQ_MODEL=llama-3.3-70b-versatile
 GEMINI_API_KEY=your_gemini_api_key_here
-GEMINI_MODEL=gemini-2.5-flash
+GEMINI_MODEL=gemini-3.5-flash-lite
 CHUNK_SIZE=1000
 CHUNK_OVERLAP=150
 TOP_K=4
@@ -141,7 +158,7 @@ This project exposes a local **`stdio` MCP server** (`backend/mcp_server.py`) wi
 
 ### Test with Official MCP Inspector
 ```bash
-npx @modelcontextprotocol/inspector python -m backend.mcp_server
+npx @modelcontextprotocol/inspector@latest python -m backend.mcp_server
 ```
 
 ### Connect to Claude Desktop / Cursor
@@ -156,7 +173,7 @@ Copy [`mcp_config.example.json`](mcp_config.example.json) into your client's MCP
 | `GROQ_API_KEY` | *(Primary LLM)* | Groq API key from [console.groq.com](https://console.groq.com/keys) |
 | `GROQ_MODEL` | `llama-3.3-70b-versatile` | Primary Groq Cloud LLM model |
 | `GEMINI_API_KEY` | *(Fallback LLM)* | Google Gemini API key used automatically if Groq fails |
-| `GEMINI_MODEL` | `gemini-2.5-flash` | Fallback Gemini model name |
+| `GEMINI_MODEL` | `gemini-3.5-flash-lite` | Fallback Gemini model name |
 | `EMBED_MODEL` | `BAAI/bge-small-en-v1.5` | FastEmbed ONNX embedding model |
 | `CHUNK_SIZE` | `1000` | Text chunk size in characters |
 | `CHUNK_OVERLAP` | `150` | Overlap between consecutive text chunks |
