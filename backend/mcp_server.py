@@ -22,21 +22,14 @@ logging.basicConfig(
 
 from mcp.server.mcpserver import MCPServer
 
-from backend.config import TOP_K
-from backend.rag_chain import query_rag_chain
-from backend.vector_store import (
-    get_document_outline,
-    get_page_text,
-    hybrid_search,
-    load_manifest,
-)
-
 mcp = MCPServer("legal-rag-assistant")
 
 
 @mcp.tool()
 def list_documents() -> Dict[str, Any]:
     """List all currently indexed legal PDF documents with chunk counts and timestamps."""
+    from backend.vector_store import load_manifest
+
     manifest = load_manifest()
     docs = list(manifest.get("documents", {}).values())
     return {
@@ -50,7 +43,7 @@ def list_documents() -> Dict[str, Any]:
 def search_legal_clauses(
     query: str,
     filename: Optional[str] = None,
-    top_k: int = TOP_K,
+    top_k: int = 4,
     use_hybrid: bool = True,
 ) -> Dict[str, Any]:
     """
@@ -60,6 +53,8 @@ def search_legal_clauses(
     Reciprocal Rank Fusion) by default. Optionally scope results to a single filename.
     Returns structured {filename, page, score, snippet} items without calling an external LLM.
     """
+    from backend.vector_store import hybrid_search
+
     safe_k = max(1, min(int(top_k), 20))
     scored = hybrid_search(
         query=query,
@@ -91,6 +86,8 @@ def get_page_context(filename: str, page_number: int, window: int = 0) -> Dict[s
     Read the full text of a 1-indexed PDF page (plus optional neighboring pages via window=0..2).
     Use this after search_legal_clauses when a clause spans a chunk boundary or references definitions.
     """
+    from backend.vector_store import get_page_text
+
     return get_page_text(filename=filename, page_number=int(page_number), window=int(window))
 
 
@@ -105,6 +102,8 @@ def compare_contracts(
     across multiple indexed contracts by retrieving top clauses separately per document.
     Prevents one document from crowding out another in global top-K retrieval.
     """
+    from backend.vector_store import hybrid_search
+
     safe_k = max(1, min(int(top_k_per_doc), 5))
     comparison: Dict[str, List[Dict[str, Any]]] = {}
 
@@ -138,18 +137,24 @@ def ask_grounded_legal_qa(question: str) -> Dict[str, Any]:
     using strict context-only prompt guardrails and temperature=0.1.
     Returns grounded answer and cited source snippets.
     """
+    from backend.rag_chain import query_rag_chain
+
     return query_rag_chain(question.strip())
 
 
 @mcp.resource("legal://documents")
 def documents_resource() -> str:
     """Expose manifest.json of indexed legal PDFs as a live MCP resource."""
+    from backend.vector_store import load_manifest
+
     return json.dumps(load_manifest(), indent=2)
 
 
 @mcp.resource("legal://document/{filename}/outline")
 def document_outline_resource(filename: str) -> str:
     """Expose page count and first-line heading preview per page for a specific PDF."""
+    from backend.vector_store import get_document_outline
+
     return json.dumps(get_document_outline(filename), indent=2)
 
 
