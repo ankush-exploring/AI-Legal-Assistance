@@ -1,0 +1,31 @@
+# Git & IDE
+.git/
+.gitignore
+.github/
+.vscode/
+.idea/
+.cursor/
+
+# Python artifacts & virtualenvs
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+ENV/
+
+# Secrets & local runtime data
+.env
+data/uploads/*
+data/faiss_index/*
+!data/uploads/.gitkeep
+!data/faiss_index/.gitkeep
+
+# Docs & personal interview prep notes
+README.md
+docs/
+evals/results/
+INTERVIEW_PREPARATION/
+PROJECT_INTERVIEW_GUIDE.md
+mcp_config.example.json
